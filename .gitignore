@@ -6,6 +6,21 @@
 !.env.example
 !.env.ci
 
+# Hooky a skilly agentů (strážce z linuxadm), bez lokálního stavu
+!.agents/
+!.claude/
+!.codex/
+!.orchestrator-hooks.json
+.claude/*
+!.claude/settings.json
+!.claude/skills
+.codex/*
+!.codex/hooks.json
+
 # Excluded dirs
 etc
 logs
+
+# Python cache
+__pycache__/
+*.py[co]
