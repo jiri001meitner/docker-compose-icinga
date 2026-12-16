@@ -90,7 +90,8 @@ The repository includes utilities for reproducible deployments and firewall conf
 
 - `nft_diff.py` compares a global nftables ruleset with the complete ruleset and
   prints only the project-specific rules. The script is used by the deployment
-  helper but can be executed manually, for example:
+  helper but can be executed manually (it imports its neighbours
+  `nft_diff_text.py`, `nft_diff_model.py` and `nft_diff_ruleset.py`), for example:
 
   ```
   ./nft_diff.py nft_global.conf nft_with_app.conf > nft_app_specific_diff.conf
