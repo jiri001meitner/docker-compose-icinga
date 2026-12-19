@@ -70,9 +70,12 @@ volumes:
 services:
   mysql:
     hostname: mariadb.icinga
-    image: mariadb:11.8
+    # Newest LTS series. Rolling releases (13.x) get no fixes after their quarter.
+    image: mariadb:12.3
     command: --default-authentication-plugin=mysql_native_password
     environment:
+      # Upgrades system tables after a major version change (README, Upgrading MariaDB).
+      MARIADB_AUTO_UPGRADE: "1"
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?MYSQL_ROOT_PASSWORD must be set in .env}
       ICINGADB_MYSQL_PASSWORD: ${ICINGADB_MYSQL_PASSWORD:?ICINGADB_MYSQL_PASSWORD must be set in .env}
       ICINGAWEB_MYSQL_PASSWORD: ${ICINGAWEB_MYSQL_PASSWORD:?ICINGAWEB_MYSQL_PASSWORD must be set in .env}

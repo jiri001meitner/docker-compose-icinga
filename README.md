@@ -72,6 +72,23 @@ docker compose up -d --force-recreate --no-deps icingaweb-socket icinga2-socket
   `docker exec -i <mysql> sh -c 'mariadb -uroot -p"$MYSQL_ROOT_PASSWORD" icingadb' < 1.6.0.sql`.
 - Icinga Director is not part of the stack.
 
+## Upgrading MariaDB
+
+The stack uses the newest MariaDB LTS series. A new major version upgrades the
+data in place (`MARIADB_AUTO_UPGRADE`) and the old version cannot read it
+afterwards, so dump the databases first, with Icinga DB and Icinga Web stopped:
+
+```bash
+docker compose stop icingadb icingaweb
+umask 077
+docker compose exec -T mysql sh -c \
+  'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mariadb-dump -uroot --single-transaction \
+   --routines --events --triggers --all-databases' > icinga-mariadb.sql
+git pull && docker compose pull mysql && docker compose up -d --wait
+```
+
+To roll back, restore the dump into an empty volume of the previous version.
+
 ## Helper scripts and nftables
 
 The repository includes utilities for reproducible deployments and firewall configuration.
