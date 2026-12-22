@@ -4,20 +4,20 @@ Details and configuration are in [README.md](README.md).
 
 ## Components
 
-| Service | Role |
-| --- | --- |
-| `icinga2` | monitoring core and API (5665) |
-| `init-icinga2` | one-shot initialisation of the Icinga 2 volume |
-| `icingadb`, `icingadb-redis` | Icinga DB: state and history from Icinga 2 into MariaDB |
-| `mysql` (MariaDB 12.3) | databases of Icinga DB and Icinga Web 2 |
-| `icingaweb` | Icinga Web 2 (8080) |
-| `icingaweb-socket`, `icinga2-socket` (socat) | expose the web as `$SOCKET_DIR/web.sock` and the API as `$SOCKET_DIR/api.sock` |
+- `icinga2`: monitoring core and API (5665)
+- `init-icinga2`: one-shot initialisation of the Icinga 2 volume
+- `icingadb`, `icingadb-redis`: Icinga DB: state and history from Icinga 2 into
+  MariaDB
+- `mysql` (MariaDB 12.3): databases of Icinga DB and Icinga Web 2
+- `icingaweb`: Icinga Web 2 (8080)
+- `icingaweb-socket`, `icinga2-socket` (socat): expose the web as
+  `$SOCKET_DIR/web.sock` and the API as `$SOCKET_DIR/api.sock`
 
 ## Data flow
 
 1. Icinga 2 runs checks and writes state through Redis to Icinga DB → MariaDB.
-2. Icinga Web 2 reads MariaDB and calls the Icinga 2 API (user `icingaweb`).
-3. A reverse proxy on the host (Caddy) reaches the web and API only through
+1. Icinga Web 2 reads MariaDB and calls the Icinga 2 API (user `icingaweb`).
+1. A reverse proxy on the host (Caddy) reaches the web and API only through
    the UNIX sockets.
 
 ## Security boundaries
