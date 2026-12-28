@@ -72,6 +72,9 @@ services:
     hostname: mariadb.icinga
     # Newest LTS series. Rolling releases (13.x) get no fixes after their quarter.
     image: mariadb:12.3
+    # Reaps mariadb-admin processes orphaned when a health check times out;
+    # mariadbd as PID 1 would leave them as zombies.
+    init: true
     command: --default-authentication-plugin=mysql_native_password
     environment:
       # Upgrades system tables after a major version change (README, Upgrading MariaDB).
